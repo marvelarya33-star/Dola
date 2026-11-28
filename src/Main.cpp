@@ -1,12 +1,12 @@
 #include <Arduino.h>
 
 void setup() {
-  pinMode(PA12, OUTPUT);
+  pinMode(PC13, OUTPUT);
 }
 
 void loop() {
-  digitalWrite(PA12, LOW);
+  digitalWrite(PC13, LOW);   // nyala
   delay(500);
-  digitalWrite(PA12, HIGH);
+  digitalWrite(PC13, HIGH);  // mati
   delay(500);
 }
