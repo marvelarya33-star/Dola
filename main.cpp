@@ -5,8 +5,8 @@ void setup() {
 }
 
 void loop() {
-  digitalWrite(PC13, LOW);   // LED nyala
-  delay(500);                // tunggu 0.5 detik
-  digitalWrite(PC13, HIGH);  // LED mati
-  delay(500);                // tunggu 0.5 detik
+  digitalWrite(PC13, LOW);
+  delay(500);
+  digitalWrite(PC13, HIGH);
+  delay(500);
 }
