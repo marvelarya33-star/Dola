@@ -9,21 +9,23 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      
-      - name: Setup PlatformIO
+      - name: Checkout kode
+        uses: actions/checkout@v4
+
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-          
+
       - name: Install PlatformIO
-        run: pip install platformio
-          
-      - name: Build
+        run: pip install --upgrade platformio
+
+      - name: Build Firmware
         run: pio run
-          
-      - name: Upload .bin
+
+      - name: Upload File .bin
         uses: actions/upload-artifact@v4
         with:
           name: firmware
           path: .pio/build/bluepill_f103c8/firmware.bin
+          retention-days: 30
