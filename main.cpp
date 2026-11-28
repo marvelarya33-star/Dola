@@ -1,12 +1,20 @@
 #include <Arduino.h>
+#include <USBComposite.h>
+
+USBMIDI midi;
 
 void setup() {
-  pinMode(PC13, OUTPUT);  // LED di Blue Pill
+  pinMode(PC13, OUTPUT);
+  USBComposite.setProductId(0x0031);
+  midi.begin();
+  while (!USBComposite);
 }
 
 void loop() {
-  digitalWrite(PC13, LOW);   // LED nyala
-  delay(500);                // tunggu 0.5 detik
-  digitalWrite(PC13, HIGH);  // LED mati
-  delay(500);                // tunggu 0.5 detik
+  midi.sendNoteOn(0, 60, 100);
+  digitalWrite(PC13, LOW);
+  delay(500);
+  midi.sendNoteOff(0, 60, 0);
+  digitalWrite(PC13, HIGH);
+  delay(500);
 }
